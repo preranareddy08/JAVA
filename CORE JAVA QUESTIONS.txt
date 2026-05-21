@@ -1,0 +1,120 @@
+1.create a java application where we have one class, here it may cause 3 different tyes of exceptions, then handle any one of it.
+2.CREATE A JAVA APPLICATION WHERE WE NEED TO TAKE COMMAND LINE ARGUMENTS AND THEN PRINT THE SUMMATION OF THAT ARGUMENTS IF ANY EXCEPTION OCCUR IN THIS PROCESS, HANDLE IT.
+3.create a java application where we need to handle stringindexoutofboundsexception.
+4.Create a java application where we need to take an integer input from the user,
+ if he gives invalid input, handle the exception and ask him to re-enter until he gives valid input.
+5.Create a java application where we need to handle nullpointerexception
+6. Print data when object is printed. 
+7.Code to find length of a string without using inbuild length function
+
+8.Create a java application where we have a class, it contains a method having 2 integer parameters then perform division operation on these parameters,
+if any exception occurs in this process, handle it and invoke this method in the main method by proving dynamic inputs. 
+
+9.Create a java application where we have one class, it contains a method having 2 integer parameters, then perform division operation on these parametrs, if no exception occurs, handle nullpointerexception, if any exception occurs deal with numberformatexception, irrespective of the exception deal with inputmismatch exception, invoke this method under main method by providing dynamic inputs.
+
+10.Create a java application where we need to create three user-defined threads, then print their priority values along with names
+and check whether they are under CPU control or not, before starting provide user-defined values of priority and user-defined names for the
+threads, after starting again display names and priority values and check whether they are live or not.
+
+11.Consider the following Java program that uses multithreading and synchronization:
+A class A contains a method M1() where:
+The first loop (printing numbers 1 to 10) is placed inside a synchronized(this) block.
+The second loop (printing numbers 20 to 30) is outside the synchronized block.
+Two threads (t1 and t2) share the same object of class A and execute M1() concurrently.
+
+// Online Java Compiler
+// Use this editor to write, compile and run your Java code online
+class A{
+    void M1(){
+        
+        synchronized(this)
+        {
+            for(int i=1;i<=10;i++){
+                System.out.print(i+" ");
+            }
+        }
+        for(int i=20;i<=30;i++){
+            System.out.print(i+" ");
+        }
+    }
+}
+class Main extends Thread {
+     static A x = new A();
+     public void run(){
+         x.M1();
+    }
+    public static void main(String[] args) {
+        Main t1 = new Main();
+        Main t2 = new Main();
+        t1.start();
+        t2.start();
+    }
+}
+
+12.Write a multithreaded Java program to simulate a bus seat booking system.
+
+Create a class Bus that contains:
+A static boolean variable to represent seat availability.
+A synchronized method seats() to handle booking.
+The method should:
+Take user input for name, age, and gender.
+Display ticket price.
+Ask the user whether they want to book the seat.
+Allow only one successful booking, and prevent others once booked.
+Create a class Main that extends Thread:
+Override the run() method to call the seats() method.
+In the main() method, create and start multiple threads (at least 3) to simulate multiple users trying to book at the same time.
+
+
+import java.util.*;
+
+class Main extends Thread{
+    public void run(){
+         new Bus().seats();
+    }
+    public static void main(String args[]){
+       Main t1 = new Main();
+       Main t2 = new Main();
+       Main t3 = new Main();
+        
+        t1.start();
+        t2.start();
+        t3.start();
+    }
+}
+class Bus{
+    
+    static Scanner sc = new Scanner(System.in);
+    static boolean status = true;
+    
+    static synchronized void seats(){
+        if(status == true)
+        {
+            System.out.println("name");
+            String name = sc.next();
+            
+            System.out.println("age");
+            int age = sc.nextInt();
+            
+            System.out.println("enter gender");
+            String gender = sc.next();
+            
+            System.out.print("price = 5000");
+            
+            System.out.print("Enter 1 to book a bus and to exit enter any character");
+            char ch = sc.next().charAt(0);
+            
+            if(ch == '1'){
+                status = false;
+                System.out.println("Booking Successful");
+            }
+            else{
+                System.out.println("Thank you visit again");
+            }
+        }
+        else{
+            System.out.println("Seats already booked");
+        }
+    }
+}
+
